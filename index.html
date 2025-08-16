@@ -1,22 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale-1.0" />
-    <title>Video Player</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reproductor de Video</title>
+    <!-- Carga de Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-  <script type="importmap">
+    <!-- Carga de React y ReactDOM -->
+    <script type="importmap">
 {
   "imports": {
-    "react/": "https://esm.sh/react@^19.1.1/",
-    "react": "https://esm.sh/react@^19.1.1",
-    "react-dom/": "https://esm.sh/react-dom@^19.1.1/"
+    "react": "https://esm.sh/react@19.1.1",
+    "react-dom/client": "https://esm.sh/react-dom@19.1.1/client",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "react/": "https://esm.sh/react@^19.1.1/"
   }
 }
 </script>
-</head>
+    <!-- Carga de Babel para transpilar JSX en el navegador -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
   <body class="bg-gray-900">
     <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
+
+    <!-- El tipo de script es "text/babel" para que Babel lo procese -->
+    <!-- data-type="module" le dice a Babel que trate el script como un módulo ES -->
+    <script type="text/babel" data-type="module">
+      import React from 'react';
+      import ReactDOM from 'react-dom/client';
+
+      // --- Componente VideoPlayer ---
+      const VideoPlayer = () => {
+        const youtubeVideoId = 'YmFNAeyQay0';
+
+        return (
+          <div className="w-full aspect-video bg-black rounded-xl shadow-2xl shadow-cyan-500/20 overflow-hidden ring-1 ring-white/10 [-webkit-box-reflect:below_1px_linear-gradient(to_bottom,transparent_40%,rgba(255,255,255,0.15))]">
+            <iframe
+              className="w-full h-full"
+              src={`https://www.youtube.com/embed/${youtubeVideoId}?autoplay=1&mute=1&loop=1&playlist=${youtubeVideoId}`}
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            ></iframe>
+          </div>
+        );
+      };
+
+      // --- Componente App ---
+      const App = () => {
+        return (
+          <div className="min-h-screen bg-gray-900 flex items-center justify-center p-4 sm:p-6 lg:p-8">
+            <div className="w-full max-w-4xl mx-auto">
+              <VideoPlayer />
+            </div>
+          </div>
+        );
+      };
+
+      // --- Lógica de renderizado de la aplicación ---
+      const rootElement = document.getElementById('root');
+      if (!rootElement) {
+        throw new Error("No se pudo encontrar el elemento raíz para montar la aplicación.");
+      }
+
+      const root = ReactDOM.createRoot(rootElement);
+      root.render(
+        <React.StrictMode>
+          <App />
+        </React.StrictMode>
+      );
+    </script>
   </body>
 </html>
